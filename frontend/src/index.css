@@ -1,0 +1,297 @@
+/* RESET & BASE */
+:root {
+    --bg-dark: #0f172a;
+    --bg-card: #1e293b;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --primary: #6366f1;
+    --primary-hover: #818cf8;
+    --danger: #ef4444;
+    --border: #334155;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    /* Fonts loaded via index.html to ensure reliability */
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-dark);
+    color: #e2e8f0;
+    /* Brighter main text */
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    color: #fff;
+    letter-spacing: -0.02em;
+}
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background-color: rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    z-index: 100;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: #fff;
+}
+
+.brand-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--primary);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+}
+
+/* MAIN LAYOUT */
+.main-container {
+    max-width: 1100px;
+    /* Increased max-width */
+    margin: 0 auto;
+    padding: 100px 20px 40px;
+    /* Top padding clears navbar */
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    /* Widened sidebar from 300px */
+    gap: 40px;
+}
+
+@media (max-width: 768px) {
+    .main-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* LEFT SIDEBAR (Context) */
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+.sidebar-card {
+    background: var(--bg-card);
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    position: sticky;
+    top: 100px;
+    /* Sticky below navbar */
+    animation: float 6s ease-in-out infinite;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    /* Enhanced shadow for depth */
+}
+
+.sidebar-title {
+    color: #818cf8;
+    /* Bright Indigo */
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    opacity: 0.9;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: 'Playfair Display', serif;
+    /* Global Stylish Header */
+    color: #fff;
+    letter-spacing: 0.02em;
+    /* Serif fonts need breathing room */
+}
+
+.card-heading {
+    margin: 0 0 20px 0;
+    font-family: 'Playfair Display', serif;
+    /* Elegant Stylish Font */
+    font-style: italic;
+    font-size: 2.2rem;
+    /* Reduced from 2.5rem to fit better */
+    font-weight: 700;
+    line-height: 1.25;
+    /* More room for swashes */
+    padding: 4px 0;
+    /* Prevention for vertical clip */
+    padding-right: 10px;
+    /* Prevention for last italic letter clip */
+    background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+    /* Shadow conflicts with clip, using filter instead if needed or just gradient */
+    filter: drop-shadow(0 2px 4px rgba(99, 102, 241, 0.3));
+    /* Better shadow for clipped text */
+    overflow-wrap: break-word;
+    /* Ensure valid wrapping */
+}
+
+.card-desc {
+    color: #cbd5e1;
+    /* Brighter, blueish grey */
+    line-height: 1.7;
+    font-size: 1.05rem;
+    font-weight: 400;
+}
+
+/* RIGHT CONTENT (Comments) */
+.comments-header {
+    margin-bottom: 20px;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.input-group {
+    margin-bottom: 30px;
+    background: var(--bg-card);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+textarea.comment-input {
+    width: 100%;
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    color: #fff;
+    font-family: inherit;
+    resize: vertical;
+    min-height: 80px;
+    margin-bottom: 12px;
+}
+
+textarea.comment-input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.btn {
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #fff;
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--text-muted);
+}
+
+/* COMMENT LIST ITEMS */
+.comment-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.comment-text {
+    margin-bottom: 20px;
+    white-space: pre-wrap;
+    line-height: 1.7;
+    font-size: 1.05rem;
+    color: #f1f5f9;
+}
+
+.comment-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 16px;
+    border-top: 1px solid rgba(51, 65, 85, 0.5);
+    color: #94a3b8;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.action-link {
+    background: rgba(99, 102, 241, 0.15);
+    /* Subtle Indigo */
+    color: #818cf8;
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    cursor: pointer;
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-radius: 999px;
+    /* Pill shape */
+    transition: all 0.2s ease;
+}
+
+.action-link:hover {
+    background: #818cf8;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.action-link.delete {
+    background: rgba(239, 68, 68, 0.1);
+    /* Subtle Red */
+    color: #f87171;
+    border-color: rgba(239, 68, 68, 0.2);
+}
+
+.action-link.delete:hover {
+    background: #ef4444;
+    color: #fff;
+    border-color: #ef4444;
+}
